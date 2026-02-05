@@ -1,12 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://c3x4bycqmhr34"]
+[gd_scene load_steps=10 format=3 uid="uid://c3x4bycqmhr34"]
 
 [ext_resource type="Texture2D" uid="uid://wq84vplbaltl" path="res://assets/Terrain/Terrain (16x16).png" id="1_ftlgd"]
 [ext_resource type="PackedScene" uid="uid://btuu5hrgbot4x" path="res://Players/mask_dude.tscn" id="2_6ehle"]
 [ext_resource type="PackedScene" uid="uid://bmag4q6tfygp6" path="res://Levels/end_flag.tscn" id="3_6ehle"]
 [ext_resource type="PackedScene" uid="uid://b12oxyrhquyn8" path="res://Levels/start_flag.tscn" id="4_faoc1"]
-[ext_resource type="PackedScene" uid="uid://dr0lt1p84bafo" path="res://firepot.tscn" id="5_owrup"]
+[ext_resource type="PackedScene" uid="uid://dr0lt1p84bafo" path="res://renad_level/firepot.tscn" id="5_owrup"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_faoc1"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_owrup"]
 texture = ExtResource("1_ftlgd")
 1:9/0 = 0
 6:0/0 = 0
@@ -51,7 +51,13 @@ texture = ExtResource("1_ftlgd")
 
 [sub_resource type="TileSet" id="TileSet_owrup"]
 physics_layer_0/collision_layer = 2
-sources/0 = SubResource("TileSetAtlasSource_faoc1")
+sources/0 = SubResource("TileSetAtlasSource_owrup")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_owrup"]
+scenes/1/scene = ExtResource("5_owrup")
+
+[sub_resource type="TileSet" id="TileSet_houwy"]
+sources/1 = SubResource("TileSetScenesCollectionSource_owrup")
 
 [node name="testLevel" type="Node2D"]
 
@@ -69,8 +75,9 @@ position = Vector2(1085, 561)
 [node name="MaskDude" parent="." instance=ExtResource("2_6ehle")]
 position = Vector2(59, 577)
 
-[node name="firepot" parent="." instance=ExtResource("5_owrup")]
-position = Vector2(212, 556)
-
-[node name="firepot2" parent="." instance=ExtResource("5_owrup")]
-position = Vector2(230, 556)
+[node name="TileMap2" type="TileMap" parent="."]
+visible = false
+tile_set = SubResource("TileSet_houwy")
+rendering_quadrant_size = 17
+format = 2
+layer_0/tile_data = PackedInt32Array(2228253, 1, 65536, 2359334, 1, 65536, 2359335, 1, 65536, 2359336, 1, 65536, 2359337, 1, 65536, 2424880, 1, 65536, 2228254, 1, 65536, 2228255, 1, 65536, 2228256, 1, 65536, 2228257, 1, 65536, 2424881, 1, 65536, 2424882, 1, 65536, 2424883, 1, 65536, 2424850, 1, 65536, 2424851, 1, 65536, 2424852, 1, 65536, 2424853, 1, 65536)
