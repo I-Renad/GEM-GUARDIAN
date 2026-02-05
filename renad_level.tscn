@@ -1,7 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://dqpebkhty73o0"]
+[gd_scene load_steps=3 format=3 uid="uid://dqpebkhty73o0"]
 
 [ext_resource type="PackedScene" uid="uid://blas3pwvppb0y" path="res://renad_level/tile_map.tscn" id="1_u3y5k"]
+[ext_resource type="PackedScene" uid="uid://bmag4q6tfygp6" path="res://Levels/end_flag.tscn" id="2_wsooa"]
 
 [node name="Renad_Level" type="Node2D"]
 
 [node name="TileMap" parent="." instance=ExtResource("1_u3y5k")]
+position = Vector2(2, 2)
+
+[node name="EndFlag" parent="." instance=ExtResource("2_wsooa")]
+position = Vector2(899, 262)

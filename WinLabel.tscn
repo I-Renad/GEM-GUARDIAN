@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d2c48x5gm6jcw"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="WinLabel" type="Label" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "You Win!"
